@@ -15,3 +15,23 @@ music-options/
 # Working notes, kept on the owner's machine only
 HANDOFF.md
 .claude/
+
+# Certificates, private keys, cookies, databases and credentials
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+*.ppk
+*cookies*.txt
+cookies.json
+*.sqlite
+*.sqlite3
+*.db
+*credentials*
+*secrets*
+*.secret
+
+# Keep environment templates available
+!.env.example

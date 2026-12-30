@@ -328,8 +328,17 @@ for (const section of SECTIONS) {
     if (t.stems) {
       const row = document.createElement('div')
       row.className = 'stems'
-      row.innerHTML = '<button class="stemplay">Play stems</button>' +
-        t.stems.map(s => '<label><input type="checkbox" checked value="' + s + '"> ' + s + '</label>').join('')
+      row.innerHTML = '<button class="stemplay">Play stems</button>'
+      for (const s of t.stems) {
+        const label = document.createElement('label')
+        const input = document.createElement('input')
+        input.type = 'checkbox'
+        input.checked = true
+        input.setAttribute('checked', '')
+        input.value = String(s)
+        label.append(input, ' ' + s)
+        row.append(label)
+      }
       const button = row.querySelector('button')
       const boxes = [...row.querySelectorAll('input')]
       const mute = () => layers.forEach((a, i) => { a.muted = !boxes[i].checked })
