@@ -1,10 +1,10 @@
 # Venum
 
+![The Venum title screen: a white and orange racer over a wet city circuit, with the main menu.](docs/header.webp)
+
 A single-player anti-gravity drone racer. Pick a ship, race seven rival pilots and spend your winnings in the hangar. Three circuits run in both directions. Nine off-world tracks add loops, corkscrews, jumps, branch routes and obstacles.
 
 **To play, get [venum_launch.html](venum_launch.html) and the [data](data) folder, keep them side by side, and open `venum_launch.html` in a recent desktop browser with WebGL 2 and hardware acceleration enabled.** On GitHub use **Code → Download ZIP** and unpack it. The page is about 3 MiB; models and textures are in `data/`, about 115 MiB, read as a race or the hangar needs them. You can play offline without a server, installer or account.
-
-![A race in Neon Harbor. The Kestrel is drafting the field at 515 km/h on a wet, elevated circuit.](docs/harbor.webp)
 
 ## First race
 
