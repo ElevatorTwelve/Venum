@@ -1,0 +1,47 @@
+@font-face {
+  font-family: Barlow;
+  src: url('../assets/barlow-bold-italic.woff2') format('woff2');
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Condensed;
+  src: url('../assets/barlow-condensed.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Play;
+  src: url('../assets/play.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Play;
+  src: url('../assets/play-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: white;
+  font:
+    16px Play,
+    sans-serif;
+  background: #070d14;
+}
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}

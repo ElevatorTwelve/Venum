@@ -1,0 +1,721 @@
+/* Menu breakpoints. Race instruments use their own layout in hud.css. */
+@media (max-width: 1100px) {
+  .panel {
+    width: 90vw;
+  }
+  .menu .btn {
+    min-height: 3.2rem;
+  }
+  .garage-columns,
+  .cup-columns,
+  .option-columns,
+  .control-columns,
+  .result-columns {
+    gap: 2.12em;
+  }
+  .rules {
+    gap: 1.42em;
+  }
+  .mod {
+    gap: 0.62em;
+  }
+  .mod strong {
+    font-size: 1em;
+  }
+  .option-columns > div {
+    padding: 1.55em;
+  }
+  .calendar li {
+    padding: 0 0.61em;
+  }
+  .main-menu {
+    margin-left: 6%;
+  }
+}
+@media (min-width: 761px) and (max-height: 720px) {
+  .panel {
+    gap: 1.24em;
+    padding-bottom: 3vh;
+  }
+  .routes .route {
+    aspect-ratio: 1.4;
+  }
+  .menu .btn {
+    min-height: 2.5em;
+    font-size: clamp(1rem, 3.33vh, 1.42rem);
+  }
+  header,
+  footer {
+    height: 4.15rem;
+  }
+  .showroom {
+    height: 32vh;
+  }
+  .option-columns > div {
+    padding: 1.35em;
+  }
+  .option-columns label {
+    margin: 0.76em 0 0.39em;
+  }
+  .tips {
+    gap: 0.72em;
+  }
+  .main-menu h1 {
+    padding-bottom: 5.7vh;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --step: 0.875rem;
+    --gutter: 1.5rem;
+  }
+  .main-menu {
+    margin-left: var(--gutter);
+  }
+  .panel {
+    width: calc(100vw - var(--gutter) * 2);
+    padding-bottom: 2rem;
+    gap: 1.55em;
+  }
+  .title {
+    flex-wrap: wrap;
+    gap: 0.44em 1.2em;
+  }
+  h1 {
+    font-size: 2.36rem;
+  }
+  .title > span {
+    font-size: 1em;
+  }
+  .rules,
+  .cup-columns,
+  .garage-columns,
+  .option-columns,
+  .control-columns,
+  .result-columns {
+    grid-template-columns: 1fr;
+    gap: 1.6em;
+  }
+  .summary > div:first-child {
+    font-size: 2rem;
+  }
+  .routes {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  .routes .route {
+    width: 100%;
+    aspect-ratio: auto;
+    height: clamp(7.4rem, 16vh, 10rem);
+  }
+  .route-caption {
+    left: 4%;
+    width: 92%;
+    bottom: 10%;
+  }
+  .route-caption strong {
+    font-size: 1.72rem;
+  }
+  .number {
+    font-size: 1.42rem;
+    left: 4%;
+    top: 10%;
+  }
+  .route img {
+    object-position: 50% 53%;
+  }
+  .route::before {
+    background:
+      linear-gradient(90deg, #0a1620a8, transparent), linear-gradient(0, #020711b5, transparent 75%);
+  }
+  .actions {
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 0.4em;
+  }
+  .actions .btn {
+    min-width: 0;
+    font-size: 1.01rem;
+    gap: 0.44em;
+    padding: 0.82em 1em;
+  }
+  .actions .primary {
+    min-width: 0;
+  }
+  .results .actions .btn {
+    flex: 1;
+    min-width: 8rem;
+  }
+  .pick-ship {
+    font-size: 1.04rem;
+  }
+  .calendar li,
+  th,
+  td {
+    height: 2.82em;
+  }
+  .calendar li {
+    grid-template-columns: 0.54fr 2.4fr 1.15fr 0.84fr 0.5fr;
+    font-size: 0.92em;
+  }
+  .showroom {
+    height: min(60vw, 22rem);
+  }
+  .garage .title > span {
+    font-size: 0.92em;
+  }
+  .paints button {
+    height: 2.5em;
+  }
+  .ship-line {
+    padding-bottom: 0.6em;
+  }
+  td,
+  th,
+  .control-columns td,
+  .control-columns th {
+    padding: 0.36em 0.5em;
+  }
+  .tips {
+    gap: 1em;
+  }
+  .option-columns > div {
+    padding: 1.5em 1.15em;
+  }
+  .hints {
+    display: none;
+  }
+  footer {
+    justify-content: flex-end;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  body[data-screen='home']::before {
+    inset: 0;
+    background-position: 72% 0;
+    background-size: auto 70%;
+  }
+  body[data-screen='home']::after {
+    background: linear-gradient(
+      0deg,
+      #060d15 0%,
+      #060d15 30%,
+      #060d159e 44%,
+      transparent 61%,
+      #060d155e 76%,
+      #060d1561
+    );
+  }
+  .main-menu {
+    width: auto;
+    display: contents;
+  }
+  .main-menu h1 {
+    position: absolute;
+    width: min(78vw, 32rem);
+    top: 13%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0;
+    filter: drop-shadow(0 0.02em 0.15em #010910b5);
+  }
+  .main-menu h1 span {
+    font-size: clamp(0.62rem, 2.55vw, 1.03rem);
+  }
+  .menu {
+    width: min(76vw, 22rem);
+    margin: 0 auto;
+  }
+  .home .menu {
+    margin: auto auto 0;
+  }
+  .home footer {
+    justify-content: center;
+    height: max(9.5vh, 4.66rem);
+  }
+  .menu .btn {
+    min-height: clamp(2.87rem, 7.4vh, 4.2rem);
+    font-size: clamp(1.1rem, 2.62vh, 1.48rem);
+  }
+  .hints {
+    display: none;
+  }
+}
+@media (max-height: 545px) and (min-aspect-ratio: 1/1) {
+  .screen {
+    font-size: 0.74rem;
+  }
+  .main-menu {
+    width: 39vw;
+    margin-left: 5.9vw;
+  }
+  .main-menu h1 {
+    padding-bottom: 6vh;
+  }
+  .main-menu h1 span {
+    font-size: 1.26vw;
+  }
+  .home .menu {
+    width: 85%;
+    gap: 0.3rem;
+  }
+  .menu .btn {
+    min-height: 2.5em;
+    font-size: clamp(0.85rem, 3.55vh, 1.1rem);
+  }
+  header,
+  footer {
+    height: 3.36rem;
+  }
+  .dialog {
+    gap: 0.8rem;
+    padding: 1rem 0;
+  }
+  .dialog h1 {
+    font-size: 1.95rem;
+  }
+  .routes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .route-caption strong {
+    font-size: 1.17rem;
+  }
+  .rules {
+    grid-template-columns: 1.34fr 1fr 0.6fr;
+  }
+  .segment button {
+    padding: 0.2em;
+  }
+  .panel {
+    padding-top: 1rem;
+  }
+}
+@media (max-width: 420px) {
+  :root {
+    --step: 0.81rem;
+    --gutter: 1.17rem;
+  }
+  header {
+    height: 4.2rem;
+  }
+  .status {
+    gap: 0.13em;
+    font-size: 0.93em;
+  }
+  .guide,
+  .hints {
+    font-size: 1.02em;
+  }
+  .actions .btn {
+    font-size: 0.92rem;
+    padding: 0.8em;
+  }
+  .confirm .actions .btn {
+    font-size: 1.03rem;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  .tip p {
+    font-size: 0.95em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep the grid and action buttons together on handheld and short displays. */
+@media (max-width: 760px) and (max-aspect-ratio: 1/1) {
+  .setup .rules {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.16em 1em;
+  }
+  .setup .rules > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .setup .stepper {
+    min-width: 8.4em;
+  }
+  .setup h2 {
+    margin-bottom: 0.37em;
+  }
+  .setup.panel {
+    gap: 1.14em;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .setup .routes {
+    gap: 0.64em;
+  }
+  .routes .route {
+    height: clamp(6.75rem, 15.1vh, 10.7rem);
+  }
+  .route-caption {
+    bottom: 11%;
+  }
+  .route-caption small {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 0.18em 0.32em;
+    background: #06111cce;
+  }
+  .route:has(small) .route-caption b {
+    display: none;
+  }
+  .number {
+    font-size: 1.25em;
+  }
+  .setup .segmented button {
+    padding: 0 0.38em;
+  }
+}
+@media (min-width: 600px) and (max-height: 610px) and (orientation: landscape) {
+  .screen {
+    font-size: clamp(0.68rem, 1.67vw, 0.81rem);
+  }
+  header,
+  footer {
+    height: clamp(2.8rem, 10.9vh, 3.55rem);
+  }
+  .title h1 {
+    font-size: clamp(1.75rem, 6.35vh, 2.3rem);
+  }
+  .title > span {
+    font-size: 1em;
+    letter-spacing: 0.077em;
+  }
+  .title {
+    gap: 1.05em;
+  }
+  .panel,
+  .results .panel {
+    width: 91vw;
+    gap: 1.89vh;
+    padding: 1.25vh 0 max(2.9vh, env(safe-area-inset-bottom));
+  }
+  .actions {
+    gap: 1.2em;
+    padding: 0 0.45em;
+  }
+  .actions .btn {
+    font-size: 1.24em;
+    min-height: 2.41em;
+    padding: 0.5em 1.14em;
+    min-width: auto;
+  }
+  .actions .primary {
+    min-width: 10em;
+  }
+  .cup-columns {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2.2em;
+  }
+  .cup-columns h2,
+  .rules h2 {
+    margin-bottom: 0.4em;
+  }
+  .cup-setup p,
+  .mods p {
+    margin: 0.56em 0 1.16em;
+    line-height: 1.34;
+  }
+  .calendar li {
+    height: auto;
+    min-height: clamp(1.95em, 5.65vh, 2.8em);
+    font-size: 0.99em;
+  }
+  th,
+  td {
+    height: clamp(1.95em, 5.65vh, 2.8em);
+    padding: 0.26em 0.66em;
+  }
+  .option-columns,
+  .control-columns,
+  .garage-columns,
+  .result-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.7em;
+  }
+  .garage-columns {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .result-columns {
+    grid-template-columns: 0.9fr 1.12fr;
+  }
+  .summary > div:first-child {
+    font-size: min(3.8vw, 5.78vh);
+  }
+  .summary p,
+  .earned {
+    padding: 0.38em 0;
+  }
+  .mod {
+    padding: 0.49em 0;
+    gap: 0.82em;
+  }
+  .mod button {
+    min-height: 2.78em;
+  }
+  .ship-line {
+    padding: 0.8em 0 0.38em;
+  }
+  .ship-line .tool {
+    width: 2.9em;
+    height: 2.9em;
+  }
+  .paints {
+    margin: 0.48em auto 0.34em;
+  }
+  .showroom {
+    height: 34vh;
+  }
+  .option-columns > div {
+    padding: 1em 1.35em;
+  }
+  .option-columns h2 {
+    margin: 0;
+  }
+  .option-columns label {
+    margin: 0.68em 0 0.33em;
+  }
+  .slider span {
+    margin-bottom: 0;
+  }
+  .tips {
+    gap: 0.72em;
+  }
+  .tips p {
+    line-height: 1.25;
+  }
+  .control-columns td,
+  .control-columns th {
+    padding: 0.3em;
+  }
+  .routes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1em;
+  }
+  .routes .route {
+    aspect-ratio: auto;
+    height: clamp(7.8rem, 36vh, 12rem);
+  }
+  .route-caption {
+    left: 6%;
+    width: 88%;
+    bottom: 8%;
+  }
+  .route-caption strong {
+    font-size: 1.68em;
+  }
+  .route-caption span {
+    font-size: 0.9em;
+  }
+  .number {
+    font-size: 1.66em;
+  }
+  .rules {
+    grid-template-columns: 1.34fr 1fr 0.56fr;
+    gap: 1.73em;
+  }
+  .segmented button {
+    padding: 0.2em;
+  }
+  .segmented,
+  .stepper {
+    height: 2.91em;
+  }
+}
+@media (max-width: 360px) {
+  .controls th,
+  .controls td,
+  .board th,
+  .board td {
+    padding: 0.29em 0.22em;
+    font-size: 0.96em;
+  }
+  .summary .record {
+    padding-left: 0.2em;
+    font-size: 0.75em;
+  }
+  .options .actions .btn {
+    font-size: 0.91rem;
+    padding: 0.77em;
+  }
+  .confirm .actions {
+    gap: 0.68em;
+    flex-wrap: nowrap;
+  }
+  .confirm .actions .btn {
+    padding: 0.6em 0.44em;
+    gap: 0.4em;
+    font-size: 0.94rem;
+  }
+  .setup .rules {
+    gap: 0.85em 0.53em;
+  }
+  .setup .stepper {
+    min-width: 7.75em;
+  }
+  .garage .mod {
+    gap: 0.6em;
+  }
+  .mods small {
+    font-size: 0.76em;
+  }
+  .mod strong small {
+    font-size: 0.85em;
+  }
+}
+
+@media (max-width: 599px) {
+  .options .actions,
+  .pilot-data .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .options .actions .btn,
+  .pilot-data .actions .btn {
+    margin: 0;
+  }
+  .options .actions .primary:last-child:nth-child(3),
+  .pilot-data .actions .primary {
+    grid-column: 1 / -1;
+  }
+  .pilot-data .actions .btn,
+  .options .actions .btn {
+    font-size: 0.95rem;
+    padding: 0.74em 0.42em;
+  }
+  .pilot-data :is(td, th) {
+    padding-inline: 0.4em;
+  }
+  .pilot-data td {
+    font-size: 0.92em;
+  }
+}
+
+/* Twelve circuits, the hangar tabs and lap records on small screens. */
+@media (max-width: 599px) {
+  .records {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .routes.offworld {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .routes.offworld .route {
+    height: 12.5rem;
+  }
+  .unlocks ol {
+    max-height: none;
+  }
+  .setup-title .segmented {
+    width: 100%;
+  }
+}
+@media (min-width: 600px) and (max-height: 610px) and (orientation: landscape) {
+  .setup-title .segmented {
+    height: 2.3em;
+    width: auto;
+  }
+  .routes.offworld {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5em;
+  }
+  .routes.offworld .route {
+    height: clamp(5.1rem, 20.5vh, 9rem);
+  }
+  .offworld .route-caption :is(.mood, .tags) {
+    display: none;
+  }
+  .offworld .track-art svg {
+    height: 58%;
+  }
+  .offworld .route-caption strong {
+    font-size: 1.1em;
+  }
+  .circuit .tags {
+    display: none;
+  }
+  .track-detail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8em;
+    margin: 0.35em 0 0;
+    line-height: 1.2;
+  }
+  .cup-setup h2 {
+    margin-bottom: 0.25em;
+  }
+  .cup-setup p {
+    margin: 0.35em 0 0.6em;
+    font-size: 0.92em;
+  }
+  .cup-setup .segmented {
+    height: 2.4em;
+  }
+  .cup-setup .segmented + h2 {
+    margin-top: 0.6em;
+  }
+  .themes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 0.4em;
+  }
+  .themes i {
+    display: none;
+  }
+  .themes button {
+    padding: 0.2em 0.4em;
+  }
+  .paintshop h2,
+  .unlocks h2 {
+    display: none;
+  }
+  .parts {
+    margin-bottom: 0.5em;
+  }
+  .parts .segmented button {
+    height: 2.1em;
+  }
+  .palette button,
+  .palette .stock {
+    height: 1.9em;
+  }
+  .unlocks ol {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-height: 48vh;
+  }
+  .unlocks .what {
+    display: none;
+  }
+  .unlocks li {
+    padding-block: 0.2em;
+  }
+  .unlocks button {
+    min-height: 2.2em;
+  }
+  .pilot-data :is(td, th) {
+    height: 1.7em;
+    font-size: 0.95em;
+  }
+  .pilot-data p {
+    line-height: 1.3;
+  }
+  .cheats li {
+    padding: 0.45em 0;
+  }
+}
+@media (max-height: 545px) and (min-aspect-ratio: 1/1) {
+  .routes.offworld {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "bay": 1.2,
+ "floor": 3.0,
+ "bays": 16,
+ "floors": 16,
+ "atlases": {
+  "facade_a": {
+   "panes": 4,
+   "pane_metres": [
+    0.3,
+    2.22
+   ],
+   "lit": 0.0645,
+   "warm": 0.2424,
+   "level": 0.42
+  },
+  "facade_b": {
+   "panes": 6,
+   "pane_metres": [
+    0.2,
+    1.68
+   ],
+   "lit": 0.0664,
+   "warm": 0.1765,
+   "level": 0.405
+  },
+  "facade_c": {
+   "panes": 5,
+   "pane_metres": [
+    0.24,
+    1.26
+   ],
+   "lit": 0.0641,
+   "warm": 0.1585,
+   "level": 0.459
+  }
+ }
+}

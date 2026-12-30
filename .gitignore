@@ -1,0 +1,17 @@
+.DS_Store
+node_modules
+dist/
+artifacts/
+*.blend1
+__pycache__/
+releases/
+.env*
+*.pem
+*.key
+
+# Regenerates with: node tools/music/render.mjs
+music-options/
+
+# Working notes, kept on the owner's machine only
+HANDOFF.md
+.claude/

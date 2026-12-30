@@ -1,0 +1,36 @@
+{
+  "name": "venum-racing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A single-player anti-gravity drone racing game",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "npm run check && node tools/build.mjs",
+    "dev": "node tools/build.mjs --watch",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs tests/worlds/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "package": "npm run check && node tools/build.mjs --release",
+    "models": "node tools/models.mjs",
+    "test:controls": "node tests/controls.mjs",
+    "test:champion": "node tests/champion.mjs",
+    "test:season": "node tests/season.mjs",
+    "test:shiplight": "node tools/shiplight.mjs",
+    "test:kent": "node tests/kent.mjs",
+    "balance": "node tools/balance.mjs",
+    "thumbs": "node tools/build.mjs --frames && node tools/thumbs.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.65.1",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT"
+}

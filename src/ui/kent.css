@@ -1,0 +1,896 @@
+/* Kent-338: a dark hardware rack in the game's glass, with one lamp colour per machine. */
+.kent {
+  --lamp: var(--orange);
+  --metal: linear-gradient(180deg, #1b2a39f2, #0d1722f5);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  min-width: 0;
+}
+.kent [data-d='b'],
+.kent [data-channel='b'] {
+  --lamp: var(--ice);
+}
+.kent [data-d='d8'],
+.kent [data-channel='d8'] {
+  --lamp: #ffb338;
+}
+.kent [data-d='d9'],
+.kent [data-channel='d9'] {
+  --lamp: var(--good);
+}
+.kent h1,
+.kent h2,
+.kent h3,
+.kent legend,
+.kent-key,
+.kent-control span,
+.kent dt {
+  font-family: Condensed, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* Keys and groups */
+.kent-key {
+  min-height: 28px;
+  padding: 0 0.75em;
+  border: 1px solid var(--glass-line);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #2a3b4d, #152231);
+  box-shadow:
+    inset 0 1px 0 #ffffff26,
+    0 2px 3px #0008;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+.kent-key:hover:not(:disabled) {
+  border-color: #dceeff70;
+}
+.kent-key:disabled {
+  opacity: 0.4;
+}
+.kent-key[aria-pressed='true'] {
+  color: #08121b;
+  background: var(--lamp);
+  box-shadow:
+    inset 0 1px 0 #ffffff80,
+    0 0 9px -1px var(--lamp);
+}
+.kent-hot {
+  background: linear-gradient(103deg, #ff5229, #e93418);
+  border-color: #ff8a6a80;
+}
+.kent-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.kent button:focus-visible,
+.kent input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Top bar and transport */
+.kent-top,
+.kent-transport,
+.kent-jump {
+  height: auto;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  background: #08121cd9;
+  border-bottom: 1px solid var(--glass-line);
+  flex: none;
+}
+.kent-top h1 {
+  font: italic 800 1.7rem/1 var(--display);
+  letter-spacing: 0.01em;
+}
+.kent-top h1 b {
+  color: var(--orange);
+}
+.kent-top h1 i {
+  font-size: 0.68em;
+  color: var(--ice);
+}
+.kent-top .back {
+  font-size: 1rem;
+}
+.kent-song {
+  margin-right: auto;
+  min-width: 11em;
+  max-width: 24em;
+  line-height: 1.2;
+}
+.kent-song strong,
+.kent-song span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+.kent-song span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.kent-transport {
+  background: var(--metal);
+}
+.kent-play {
+  width: 52px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid #ff8a6a80;
+  background: linear-gradient(180deg, #ff5229, #c92a12);
+  box-shadow: inset 0 1px 0 #ffffff59;
+}
+.kent-play[data-playing='true'] {
+  box-shadow: 0 0 16px #ff4826;
+}
+
+/* Knobs */
+.kent-control {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 58px;
+}
+.kent-control span {
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.kent-control output {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  height: 1.3em;
+  white-space: nowrap;
+  color: var(--ice-white);
+}
+.kent .kent-knob {
+  --v: 0;
+  --size: 44px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  touch-action: none;
+  cursor: ns-resize;
+  background: conic-gradient(
+    from 225deg,
+    var(--lamp) calc(var(--v) * 270deg),
+    #ffffff1f 0 270deg,
+    transparent 0
+  );
+}
+.kent .kent-knob::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, #56697e, #1c2836 55%, #0b121b);
+  box-shadow:
+    0 3px 5px #000a,
+    inset 0 1px 0 #ffffff40;
+}
+.kent-knob i {
+  position: absolute;
+  z-index: 1;
+  left: calc(50% - 1.5px);
+  top: 8px;
+  width: 3px;
+  height: calc(var(--size) / 2 - 8px);
+  border-radius: 2px;
+  background: #fff;
+  transform-origin: 50% 100%;
+  transform: rotate(calc(var(--v) * 270deg - 135deg));
+  pointer-events: none;
+}
+.kent-knob.auto::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  right: -3px;
+  top: -1px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--good);
+  box-shadow: 0 0 7px var(--good);
+}
+.kent-control.small .kent-knob {
+  --size: 36px;
+}
+.kent-control.small {
+  min-width: 52px;
+}
+
+/* Meters */
+.kent-meters {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.kent-peak {
+  --level: 0;
+  --hold: 0;
+  display: grid;
+  grid-template-columns: auto 150px 3.2em;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+}
+.kent-peak div,
+.kent-gr div {
+  position: relative;
+  height: 10px;
+  border-radius: 2px;
+  background: #02070c;
+  overflow: hidden;
+}
+.kent-peak i,
+.kent-gr i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--good) 70%, #ffd23d 88%, #ff4826);
+  clip-path: inset(0 calc((1 - var(--level)) * 100%) 0 0);
+}
+.kent-peak b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  left: calc(var(--hold) * 100% - 2px);
+  background: #fff;
+}
+.kent-peak.over output {
+  color: #ff6a4d;
+}
+.kent-peak output,
+.kent-lufs dd,
+.kent-gr output {
+  font-variant-numeric: tabular-nums;
+}
+.kent-lufs {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+.kent-lufs div {
+  width: 5.6em;
+}
+.kent-lufs dt {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+.kent-lufs dd {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.kent-spectrum {
+  width: 160px;
+  height: 40px;
+  background: #02070c;
+  border-radius: 3px;
+}
+
+.kent-jump {
+  padding-block: 4px;
+  gap: 4px;
+}
+.kent-status {
+  margin-left: auto;
+  color: var(--good);
+  font-size: 0.82rem;
+  min-height: 1.3em;
+}
+
+/* The rack */
+.kent-rack {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+  scroll-padding-top: 12px;
+}
+@media (min-width: 1600px) {
+  .kent-rack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #kent-song {
+    grid-column: 1 / -1;
+  }
+}
+.kent-unit {
+  --lamp: var(--orange);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-line);
+  border-top: 2px solid var(--lamp);
+  background: var(--metal);
+  box-shadow:
+    var(--glass-rim),
+    0 6px 16px #0006;
+}
+.kent-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.kent-head h2 {
+  margin: 0 auto 0 0;
+  font: italic 800 1.3rem/1 var(--display);
+  color: var(--lamp);
+}
+.kent-machine {
+  padding: 2px 2px 2px 8px;
+  border: 1px solid var(--lamp);
+  border-radius: 6px;
+}
+.kent-machine span {
+  margin-right: 5px;
+  color: var(--lamp);
+  font: italic 800 0.8rem/1 var(--display);
+  text-transform: uppercase;
+}
+.kent-patterns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+}
+.kent-pad {
+  width: 34px;
+  padding: 0;
+}
+.kent-pad::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+}
+.kent-pad.used::after {
+  background: var(--lamp);
+}
+.kent-pad.used[aria-pressed='true']::after {
+  background: #08121b;
+}
+.kent-length output {
+  width: 2em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.kent-knobs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* Step grids */
+.kent-grid {
+  display: grid;
+  gap: 2px;
+  touch-action: pan-y;
+}
+.kent-row {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+.kent-row > div {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 2px;
+}
+.kent-row > div > :nth-child(4n + 1):not(:first-child) {
+  margin-left: 4px;
+}
+.kent-row > span,
+.kent-voice {
+  font: 700 0.76rem/1.1 Condensed, sans-serif;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: left;
+  color: var(--muted);
+}
+.kent-lamps i {
+  height: 5px;
+  border-radius: 3px;
+  background: #ffffff1c;
+}
+.kent-cell {
+  height: 19px;
+  border-radius: 2px;
+  background: #24364a;
+  box-shadow: inset 0 1px 0 #ffffff14;
+}
+.kent-notes .kent-cell {
+  height: 15px;
+}
+.kent-cell[data-s='0'],
+.kent-cell[data-s='1'],
+.kent-cell[data-s='2'],
+.kent-cell[data-s='3'],
+.kent-cell[data-s='8'],
+.kent-cell[data-s='9'],
+.kent-cell[data-s='10'],
+.kent-cell[data-s='11'] {
+  background: #2c4158;
+}
+.kent-pitch:not(.in-key) .kent-cell {
+  background: #16222f;
+}
+.kent-pitch:not(.in-key) > span {
+  opacity: 0.55;
+}
+.kent-flag {
+  margin-top: 1px;
+}
+.kent-flag .kent-cell {
+  height: 16px;
+  border-radius: 8px;
+}
+.kent-cell[aria-pressed='true'],
+.kent-pitch:not(.in-key) .kent-cell[aria-pressed='true'] {
+  background: var(--lamp);
+  box-shadow: 0 0 7px -1px var(--lamp);
+}
+.kent-cell.accent[aria-pressed='true'] {
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 3px var(--lamp),
+    0 0 9px var(--lamp);
+}
+.kent-cell.soft[aria-pressed='true'] {
+  opacity: 0.55;
+}
+.kent-cell.out {
+  opacity: 0.22;
+}
+.kent-voice {
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 3px;
+}
+.kent-voice[aria-pressed='true'] {
+  color: var(--lamp);
+  background: #ffffff14;
+}
+.kent-voice.muted {
+  text-decoration: line-through;
+}
+.kent-voice.solo {
+  color: #fff;
+}
+
+/* The running step: its lamp lights and its column lifts. */
+.kent-grid[data-now='0'] [data-s='0'],
+.kent-grid[data-now='1'] [data-s='1'],
+.kent-grid[data-now='2'] [data-s='2'],
+.kent-grid[data-now='3'] [data-s='3'],
+.kent-grid[data-now='4'] [data-s='4'],
+.kent-grid[data-now='5'] [data-s='5'],
+.kent-grid[data-now='6'] [data-s='6'],
+.kent-grid[data-now='7'] [data-s='7'],
+.kent-grid[data-now='8'] [data-s='8'],
+.kent-grid[data-now='9'] [data-s='9'],
+.kent-grid[data-now='10'] [data-s='10'],
+.kent-grid[data-now='11'] [data-s='11'],
+.kent-grid[data-now='12'] [data-s='12'],
+.kent-grid[data-now='13'] [data-s='13'],
+.kent-grid[data-now='14'] [data-s='14'],
+.kent-grid[data-now='15'] [data-s='15'] {
+  filter: brightness(1.75);
+}
+.kent-grid[data-now='0'] i[data-s='0'],
+.kent-grid[data-now='1'] i[data-s='1'],
+.kent-grid[data-now='2'] i[data-s='2'],
+.kent-grid[data-now='3'] i[data-s='3'],
+.kent-grid[data-now='4'] i[data-s='4'],
+.kent-grid[data-now='5'] i[data-s='5'],
+.kent-grid[data-now='6'] i[data-s='6'],
+.kent-grid[data-now='7'] i[data-s='7'],
+.kent-grid[data-now='8'] i[data-s='8'],
+.kent-grid[data-now='9'] i[data-s='9'],
+.kent-grid[data-now='10'] i[data-s='10'],
+.kent-grid[data-now='11'] i[data-s='11'],
+.kent-grid[data-now='12'] i[data-s='12'],
+.kent-grid[data-now='13'] i[data-s='13'],
+.kent-grid[data-now='14'] i[data-s='14'],
+.kent-grid[data-now='15'] i[data-s='15'] {
+  background: #ff5229;
+  box-shadow: 0 0 8px #ff5229;
+}
+
+.kent-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-height: 70px;
+  border-top: 1px solid var(--glass-line);
+  padding-top: 8px;
+}
+.kent-strip h3 {
+  margin: 0;
+  width: 6em;
+  color: var(--lamp);
+  font-size: 0.95rem;
+}
+.kent-silenced {
+  display: none;
+  margin: 0;
+  padding: 3px 8px;
+  border: 1px dashed var(--lamp);
+  border-radius: 4px;
+  color: var(--lamp);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.kent-strip.silenced .kent-silenced {
+  display: block;
+}
+.kent-strip.silenced > :not(.kent-silenced) {
+  opacity: 0.4;
+}
+
+/* Mixer and master */
+.kent-channels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.kent-channel {
+  --lamp: var(--orange);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 2px;
+  border-radius: 6px;
+  background: #050c14a8;
+}
+.kent-channel h3 {
+  margin: 0;
+  color: var(--lamp);
+  font-size: 0.95rem;
+}
+.kent-master {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.kent-master fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 10px 8px;
+  border: 1px solid var(--glass-line);
+  border-radius: 6px;
+  min-width: 0;
+}
+.kent-master legend {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.kent-pcf-steps {
+  display: flex;
+  gap: 2px;
+  height: 52px;
+  touch-action: none;
+}
+.kent-pcf-steps button {
+  --v: 0;
+  width: 12px;
+  height: 100%;
+  background: #02070c;
+  border-radius: 2px;
+  touch-action: none;
+}
+.kent-pcf-steps i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: max(2px, calc(var(--v) * 100%));
+  background: var(--ice);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.kent-gr {
+  --level: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(60px, 1fr) 4em;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+/* The song chain */
+.kent-sections {
+  font-size: 0.85rem;
+  min-height: 1.6em;
+}
+.kent-chain {
+  display: flex;
+  overflow-x: auto;
+  gap: 2px;
+  padding-bottom: 6px;
+}
+.kent-chain-labels,
+.kent-bar {
+  display: grid;
+  grid-template-rows: 36px repeat(4, 24px);
+  gap: 2px;
+  flex: none;
+}
+.kent-chain-labels {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #101c29;
+  font: 700 0.74rem/24px Condensed, sans-serif;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-right: 8px;
+}
+.kent-bars {
+  display: flex;
+  gap: 2px;
+}
+.kent-bar .kent-key {
+  width: 42px;
+  min-height: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  box-shadow: none;
+}
+.kent-bar .kent-key:first-child {
+  line-height: 1;
+}
+.kent-bar small {
+  display: block;
+  font-size: 0.6rem;
+  height: 1em;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.kent-bar:nth-child(4n + 1):not(:first-child) {
+  margin-left: 6px;
+}
+.kent-bar.picked .kent-key {
+  border-color: #fff;
+}
+.kent-bar .kent-key.same {
+  color: var(--ice);
+}
+.kent-bar.playing .kent-key {
+  background: #7a2a1c;
+}
+.kent-bar .kent-key:first-child[aria-pressed='true'] {
+  background: var(--ice);
+}
+
+/* Dialogs */
+.kent-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #02070ccc;
+}
+.kent-panel {
+  width: min(760px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-line);
+  background: var(--metal);
+  box-shadow:
+    var(--glass-rim),
+    0 20px 50px #000a;
+}
+.kent-panel h2 {
+  font-size: 1.4rem;
+}
+.kent-panel h3 {
+  margin: 12px 0 6px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.kent-panel input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--glass-line);
+  background: #02070c;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.kent-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+.kent-actions .kent-key {
+  min-width: 7em;
+  min-height: 34px;
+}
+.kent-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 4px;
+}
+.kent-list .kent-key {
+  text-align: left;
+  padding: 5px 10px;
+}
+.kent-list b,
+.kent-list span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kent-list span {
+  font-size: 0.75rem;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.kent-race-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.kent-places > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 7em;
+  gap: 8px;
+  align-items: center;
+  padding: 2px 0;
+}
+.kent-places .kent-key {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kent-help p {
+  margin-bottom: 8px;
+}
+.kent-help b {
+  color: var(--ice-white);
+}
+
+/* Narrow and short screens */
+@media (max-width: 1500px) {
+  .kent-top,
+  .kent-transport {
+    column-gap: 10px;
+  }
+  .kent-top .kent-key {
+    padding: 0 0.5em;
+    font-size: 0.82rem;
+  }
+  .kent-top h1 {
+    font-size: 1.35rem;
+  }
+  .kent-song {
+    min-width: 8em;
+    max-width: 11em;
+  }
+  .kent-transport .kent-control {
+    min-width: 46px;
+  }
+  .kent-meters {
+    gap: 8px;
+  }
+  .kent-peak {
+    grid-template-columns: auto 90px 2.8em;
+  }
+  .kent-lufs {
+    gap: 6px;
+  }
+  .kent-lufs div {
+    width: 4.6em;
+  }
+  .kent-lufs dt {
+    letter-spacing: 0.02em;
+    font-size: 0.64rem;
+  }
+  .kent-spectrum {
+    width: 90px;
+  }
+}
+@media (max-width: 900px) {
+  .kent-meters {
+    margin-left: 0;
+    width: 100%;
+  }
+  .kent-row {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+  .kent-cell,
+  .kent-voice {
+    height: 26px;
+  }
+  .kent-notes .kent-cell {
+    height: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .kent-channels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kent-row {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 3px;
+  }
+  .kent-row > div {
+    gap: 1px;
+  }
+  .kent-row > div > :nth-child(4n + 1):not(:first-child) {
+    margin-left: 1px;
+  }
+}
+@media (max-height: 760px) {
+  .kent-top,
+  .kent-transport {
+    padding-block: 3px;
+  }
+  .kent-transport .kent-control .kent-knob {
+    --size: 34px;
+  }
+}
+@media (max-height: 520px) {
+  .kent {
+    overflow: auto;
+  }
+  .kent-rack {
+    flex: none;
+    overflow: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kent * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
